@@ -1,0 +1,69 @@
+[roots]
+checkpoint_root = "checkpoints/trajectory_models"
+prepared_data_root = "data"
+
+[checkpoints]
+position_checkpoint = "checkpoints/trajectory_models/position"
+size_checkpoint = "checkpoints/trajectory_models/size"
+rotation_checkpoint = "checkpoints/trajectory_models/rotation"
+opacity_checkpoint = "checkpoints/trajectory_models/opacity"
+motion_program_checkpoint = "checkpoints/motion_program"
+
+[data]
+position_data = "data/prepared_position"
+size_data = "data/prepared_size"
+rotation_data = "data/prepared_rotation"
+opacity_data = "data/prepared_opacity"
+motion_program_data = "data/prepared_motion_program"
+motion_program_prompt_csv = "data/dataset/prompts/img_prompt.csv"
+keyframes_json = "data/dataset/keyframes"
+dimensions_csv = "data/dataset/prompts/img_prompt_dimensions.csv"
+default_test_image = "data/test_images/cloud.png"
+
+[outputs]
+position_output = "outputs/position/position_result.pt"
+size_output = "outputs/size/size_result.pt"
+rotation_output = "outputs/rotation/rotation_result.pt"
+opacity_output = "outputs/opacity/opacity_result.pt"
+global_output = "outputs/global/multi_dim_result.pt"
+global_model_dir = "outputs/global/multi_dim_result_models"
+vlm_output_dir = "outputs/vlm"
+
+[services]
+qwen_base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+[huggingface]
+huggingface_cache_dir = ""
+
+[training]
+training_text_encoder = "BAAI/bge-base-zh-v1.5"
+training_lr_scheduler = "cosine"
+training_lr_warmup_steps = 500
+training_max_grad_norm = 1.0
+training_min_snr_gamma = 5.0
+training_gradient_checkpointing = false
+training_use_ema = false
+training_ema_decay = 0.9999
+
+[global_infer]
+qwen_text_model = "qwen-turbo"
+global_infer_scheduler = "ddim"
+global_infer_num_steps = 50
+global_infer_guide_scale = 2.0
+global_infer_smooth_window = 21
+global_infer_mars_converter = "direct"
+
+[vlm]
+qwen_vl_model = "qwen-vl-plus"
+qwen_motion_model = "qwen-turbo"
+vlm_max_objects = 8
+vlm_num_motions = 3
+vlm_language = "zh"
+
+[sam2_vlm]
+sam2_vlm_model_size = "tiny"
+sam2_vlm_topk = 15
+sam2_vlm_min_area = 800
+sam2_vlm_num_motions = 3
+sam2_vlm_language = "zh"
+sam2_vlm_timeout_s = 60.0

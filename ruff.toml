@@ -1,0 +1,36 @@
+# Ruff configuration
+# Docs: https://docs.astral.sh/ruff/
+
+# Same as Black
+line-length = 88
+indent-width = 4
+
+# Python 3.13+
+target-version = "py313"
+
+[lint]
+# Enable pycodestyle (E, W), Pyflakes (F), isort (I)
+select = ["E", "W", "F", "I"]
+ignore = [
+    "E501", # Line too long (let formatter handle it)
+]
+
+# Allow fix for all enabled rules
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[format]
+# Use double quotes for strings
+quote-style = "double"
+
+# Indent with spaces
+indent-style = "space"
+
+# Like Black, respect magic trailing comma
+skip-magic-trailing-comma = false
+
+# Like Black, automatically detect the appropriate line ending
+line-ending = "auto"

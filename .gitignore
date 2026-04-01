@@ -1,0 +1,47 @@
+# project output
+outputs/
+checkpoints/
+data/
+tmp_resume_mismatch/
+*.egg_info
+*.pyc
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+*.pdf
+# Virtual environments
+.venv
+tmp/
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.local
+
+# Project-specific
+data/*
+!data/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Models and datasets
+*.safetensors
+*.bin
+*.pth
+*.ckpt
+*.zip
+*.tar.gz
+
+# Generated files
+*.png
+*.jpg
+*.json
+!configs/*.json
+!src/utils/json_template.json
+!src/converters/mars/sources/template_mars.json
